@@ -14,17 +14,19 @@
       </tr>
     </thead>
     <tbody>
-      <tr>
-        <td>1</td>
-        <td>Jorge</td>
-        <td>Cadena</td>
-        <td>jorge@gmail.com</td>
-        <td>0123456789</td>
-        <td>
-          <button class="btn btn-outline-warning">Editar</button>
-          <button class="btn btn-outline-danger">Eliminar</button>
-        </td>
-      </tr>
+      @for (cliente of ListaClientes; track cliente.id) {
+        <tr>
+          <td>{{cliente.id}}</td>
+          <td>{{cliente.nombre}}</td>
+          <td>{{cliente.apellido}}</td>
+          <td>{{cliente.correo}}</td>
+          <td>{{cliente.telefono}}</td>
+          <td>
+            <button class="btn btn-outline-warning">Editar</button>
+            <button class="btn btn-outline-danger">Eliminar</button>
+          </td>
+        </tr>
+      }
     </tbody>
   </table>
 </div>

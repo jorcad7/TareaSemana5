@@ -1,7 +1,10 @@
 <?php
- 
-header("Content-Type: application/json; charset=utf-8");
- 
+header("Access-Control-Allow-Origin: *");
+header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");
+header("Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-Wi
+th");
+header("Content-Type: application/json; charset=UTF-8");
+
 require_once "cliente.php";
  
 $cliente = new Cliente();
@@ -60,11 +63,9 @@ switch ($metodo) {
  
         break;
  
-    default:
- 
-        http_response_code(405);
+       http_response_code(405);
  
         echo json_encode([
-            "mensaje" => "Método no permitido"
+          "mensaje" => "Método no permitido"
         ]);
 }

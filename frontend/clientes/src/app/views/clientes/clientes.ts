@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { Cliente } from '../../services/cliente';
+
+
 
 @Component({
   imports: [],
@@ -6,4 +9,22 @@ import { Component } from '@angular/core';
   styleUrl: './clientes.css',
   templateUrl: './clientes.html',
 })
-export class Clientes {}
+export class Clientes implements OnInit {
+
+  ListaClientes:any[] = [];
+
+  constructor(private _clienteServicio: Cliente) { }
+
+  ngOnInit(): void {
+    this._clienteServicio.todos().subscribe(
+      {
+        next: datos => {
+          this.ListaClientes = datos
+          console.table(this.ListaClientes)
+        },
+        error: error => console.log(error)
+       
+      }
+    )
+}
+}
