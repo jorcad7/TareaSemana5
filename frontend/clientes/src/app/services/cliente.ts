@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
+import { ICliente } from '../interfases/icliente';
 
 @Service()
 export class Cliente {
@@ -9,7 +10,7 @@ export class Cliente {
 
     private readonly _http= inject(HttpClient)
 
-    todos():Observable<any[]>{
-          return this._http.get<any[]>(this.ruta)
+    todos():Observable<ICliente[]>{
+          return this._http.get<ICliente[]>(this.ruta)
     }
 }
