@@ -14,6 +14,10 @@ export class Cliente {
           return this._http.get<ICliente[]>(this.ruta)
     }
 
+    uno(id:number):Observable<ICliente>{
+        return this._http.get<ICliente>(this.ruta + '/' + id)
+    }
+
     insertar(cliente:ICliente):Observable<any>{
         return this._http.post<ICliente>(this.ruta,cliente)
     }
