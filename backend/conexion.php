@@ -9,13 +9,9 @@ class Conexion {
 
     public function __construct() {
         $this->servidor = getenv("DB_HOST") ?: "localhost";
-        $this->usuario = getenv("DB_USER");
-        $this->password = getenv("DB_PASSWORD");
+        $this->usuario = getenv("DB_USER") ?: "root";
+        $this->password = getenv("DB_PASSWORD") ?: "root";
         $this->baseDatos = getenv("DB_NAME") ?: "empresa";
-
-        if ($this->usuario === false || $this->usuario === "" || $this->password === false) {
-            throw new RuntimeException("Define DB_USER and DB_PASSWORD in the environment.");
-        }
     }
     
     public function conectar() {
