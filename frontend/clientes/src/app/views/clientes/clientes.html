@@ -1,7 +1,6 @@
 <div class="container mt-4">
   <h2>Gestión de Clientes</h2>
-  <button class="btn btn-outline-dark">Nuevo Cliente</button>
-  routerLink="/nuevo-cliente"
+  <button class="btn btn-outline-dark" routerLink="/nuevo-cliente">Nuevo Cliente</button>
   <table class="table table-responsive table-bordered table-striped">
 
     <thead class="table-dark">
@@ -23,7 +22,7 @@
           <td>{{cliente.telefono}}</td>
           <td>
             <button class="btn btn-outline-warning" 
-            [routeLink]="['/editar-cliente', cliente.id]"
+            [routerLink]="['/editar-cliente', cliente.id]"
             >Editar</button>
             <button class="btn btn-outline-danger">Eliminar</button>
           </td>

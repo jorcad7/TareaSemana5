@@ -29,18 +29,25 @@ export class NuevoCliente implements OnInit {
   }
 
   ngOnInit(): void {
-    this.id = Number(this.parametros.snapshot.paramMap.get('id'))
+    const id = Number(this.parametros.snapshot.paramMap.get('id'));
+    if (!Number.isInteger(id) || id <= 0) {
+      return;
+    }
+
+    this.id = id;
     this._clienteServicio.uno(this.id).subscribe({
       next: cliente =>{
-        if(cliente){
-          this.frmClientes.patchValue(cliente)
-          this._cdr.detectChanges()
-
+        if (!cliente) {
+          alert('No se encontró el cliente solicitado');
+          this.router.navigate(['/']);
+          return;
         }
+        this.frmClientes.patchValue(cliente);
+        this._cdr.detectChanges();
       },
       error: error =>{
-        console.log(error)
-        alert('Ocurrio un error al cargar la información')
+        console.error(error);
+        alert('Ocurrió un error al cargar la información');
       }
     })
   }
@@ -50,20 +57,28 @@ export class NuevoCliente implements OnInit {
       this.frmClientes.markAllAsTouched();
       return
     }
-    const cliente:ICliente = this.frmClientes.value
+    const cliente: ICliente = {
+      ...this.frmClientes.value,
+      ...(this.id > 0 ? { id: this.id } : {})
+    };
+    const operacion = this.id > 0
+      ? this._clienteServicio.editar(cliente)
+      : this._clienteServicio.insertar(cliente);
 
-    this._clienteServicio.insertar(cliente).subscribe(
+    operacion.subscribe(
     {
-      next : dato =>{
-      if(dato.estado){
-        alert('Se guardo con éxito')
-        this.frmClientes.reset();
-        this.router.navigate(['/'])
+      next : respuesta =>{
+      if (!respuesta.estado) {
+        alert('No se pudo guardar el cliente');
+        return;
       }
+
+      alert(this.id > 0 ? 'Se actualizó con éxito' : 'Se guardó con éxito');
+      this.router.navigate(['/']);
     },
      error: error =>{
-      console.log(error)
-      alert('Ocurrio un error al guardar')
+      console.error(error);
+      alert('Ocurrió un error al guardar');
        }
      }
     );

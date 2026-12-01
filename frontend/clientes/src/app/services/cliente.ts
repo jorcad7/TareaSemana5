@@ -1,12 +1,12 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Service } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ICliente } from '../interfases/icliente';
 
-@Service()
+@Injectable({ providedIn: 'root' })
 export class Cliente {
     
-    ruta:string = 'http://localhost/htdocs/TareaSemana5/backend/api.php';
+    ruta:string = 'http://localhost/TareaSemana5/backend/api.php';
 
     private readonly _http= inject(HttpClient)
 
@@ -14,17 +14,17 @@ export class Cliente {
           return this._http.get<ICliente[]>(this.ruta)
     }
 
-    uno(id:number):Observable<ICliente>{
-        return this._http.get<ICliente>(this.ruta + '/' + id)
+    uno(id:number):Observable<ICliente | null>{
+        return this._http.get<ICliente | null>(this.ruta + '?id=' + id)
     }
 
-    insertar(cliente:ICliente):Observable<any>{
-        return this._http.post<ICliente>(this.ruta,cliente)
+    insertar(cliente:ICliente):Observable<{ estado: boolean }>{
+        return this._http.post<{ estado: boolean }>(this.ruta,cliente)
     }
-    editar(cliente:ICliente):Observable<any>{
-        return this._http.put<ICliente>(this.ruta + '/' + cliente.id , cliente)
+    editar(cliente:ICliente):Observable<{ estado: boolean }>{
+        return this._http.put<{ estado: boolean }>(this.ruta + '?id=' + cliente.id, cliente)
     }
-    eliminar(id:number):Observable<any>{
-        return this._http.delete<ICliente>(this.ruta+'/'+ id)
+    eliminar(id:number):Observable<{ estado: boolean }>{
+        return this._http.delete<{ estado: boolean }>(this.ruta + '?id=' + id)
     }
 }
